@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amnen Car Dicore</title>
+<style>
+  :root {
+    /* Tune these if the car does not line up with the banner */
+    --car-left: 5%;
+    --car-top: 47%;
+    --car-width: 50%;
+    --wall-color: #4b544d;
+    --loop: 7s;
+  }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage {
+    position: relative;
+    width: min(100vw, 75vh);
+    aspect-ratio: 1440 / 1920;
+    overflow: hidden;
+  }
+  .banner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Hides the original painted car so the moving one replaces it */
+  .patch-wall {
+    position: absolute;
+    left: 5%;
+    top: 47%;
+    width: 49%;
+    height: 17%;
+    background: var(--wall-color);
+  }
+  .patch-white {
+    position: absolute;
+    left: 5%;
+    top: 63.5%;
+    width: 49%;
+    height: 7%;
+    background: #fff;
+  }
+  .car-wrap {
+    position: absolute;
+    left: var(--car-left);
+    top: var(--car-top);
+    width: var(--car-width);
+    animation: drive var(--loop) cubic-bezier(.55,.05,.35,1) infinite;
+  }
+  .car {
+    display: block;
+    width: 100%;
+    mix-blend-mode: multiply;
+    animation: bounce .35s ease-in-out infinite alternate;
+    transform-origin: 50% 100%;
+  }
+  @keyframes drive {
+    0%   { transform: translateX(0); }
+    14%  { transform: translateX(0); }
+    16%  { transform: translateX(-3%); }
+    40%  { transform: translateX(220%); }
+    41%  { transform: translateX(-160%); }
+    54%  { transform: translateX(-160%); }
+    76%  { transform: translateX(4%); }
+    82%  { transform: translateX(-1.5%); }
+    86%  { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes bounce {
+    from { transform: translateY(0) rotate(0deg); }
+    to   { transform: translateY(-1.2%) rotate(-0.6deg); }
+  }
+  /* Stop the bounce while the car is parked */
+  .parked .car { animation: none; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <img class="banner" src="banner.jpg" alt="Amnen Car Dicore banner">
+    <div class="patch-wall"></div>
+    <div class="patch-white"></div>
+    <div class="car-wrap">
+      <img class="car" src="car.jpg" alt="Yellow Volkswagen Beetle">
+    </div>
+  </div>
+</body>
+</html>
